@@ -3,6 +3,7 @@
 
 #include "Common.h"
 #include <arm_neon.h>
+#include <algorithm>
 
 // Forward declarations
 class PlayerCharacter;

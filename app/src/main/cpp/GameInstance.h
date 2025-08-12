@@ -169,7 +169,9 @@ public:
     
 private:
     GameInstance();
+public:
     ~GameInstance();
+private:
     
     // Core game systems
     std::unique_ptr<PlayerCharacter> player;
@@ -229,27 +231,6 @@ private:
     static std::mutex instanceMutex;
 };
 
-// Performance profiling macros
-#define PROFILE_SCOPE(name) auto _prof_##name = Profiler::getInstance().beginScope(#name)
-#define PROFILE_FUNCTION() PROFILE_SCOPE(__FUNCTION__)
-#define PROFILE_FRAME() auto _prof_frame = Profiler::getInstance().beginFrame()
 
-// SIMD optimization macros
-#define FORCEINLINE __attribute__((always_inline)) inline
-#define ALIGN16 __attribute__((aligned(16)))
-#define ALIGN32 __attribute__((aligned(32)))
-
-// Memory alignment helpers
-template<typename T>
-FORCEINLINE T* aligned_alloc(size_t alignment, size_t size) {
-    void* ptr = nullptr;
-    posix_memalign(&ptr, alignment, size);
-    return static_cast<T*>(ptr);
-}
-
-template<typename T>
-FORCEINLINE void aligned_free(T* ptr) {
-    free(ptr);
-}
 
 #endif // SIGNALLOST_GAMEINSTANCE_H

@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.signallost"
-        minSdk = 26  // Required for adaptive icons
+        minSdk = 30  // Required for AImageDecoder APIs
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"

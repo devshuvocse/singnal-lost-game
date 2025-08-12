@@ -21,8 +21,6 @@ std::unique_ptr<GameInstance> GameInstance::instance = nullptr;
 std::mutex GameInstance::instanceMutex;
 
 // Performance constants
-constexpr float TARGET_FRAME_TIME = 1.0f / 60.0f;  // 60 FPS target
-constexpr float MAX_FRAME_TIME = 1.0f / 30.0f;     // 30 FPS minimum
 constexpr size_t MEMORY_POOL_SIZE = 64 * 1024 * 1024;  // 64MB
 
 GameInstance::GameInstance() 

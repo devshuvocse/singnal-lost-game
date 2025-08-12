@@ -162,6 +162,10 @@ private:
     // Background monitoring loop
     void monitoringLoop();
     
+    // Missing method declarations
+    void startBackgroundMonitoring();
+    void stopBackgroundMonitoring();
+    
     // Performance constants
     static constexpr float UPDATE_INTERVAL = 1.0f; // Update every second
     static constexpr float CPU_CHECK_INTERVAL = 0.5f; // Check CPU every 500ms
@@ -206,11 +210,6 @@ namespace PerformanceOptimization {
     FORCEINLINE bool shouldEnableVSync(float frameTime, float targetFrameTime);
 }
 
-// Performance monitoring macros
-#define PROFILE_SCOPE(name) PerformanceProfiler::ScopedProfiler _prof_##name(#name)
-#define PROFILE_FUNCTION() PROFILE_SCOPE(__FUNCTION__)
-#define PROFILE_FRAME() PerformanceProfiler::beginFrame()
-#define PROFILE_EVENT(name) PerformanceProfiler::markEvent(name)
-#define PROFILE_COUNTER(name, value) PerformanceProfiler::incrementCounter(name, value)
+
 
 #endif // SIGNALLOST_PERFORMANCEMANAGER_H

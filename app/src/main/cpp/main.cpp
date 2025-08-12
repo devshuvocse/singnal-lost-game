@@ -112,9 +112,9 @@ void handle_input_event(const GameActivityMotionEvent* motionEvent) {
         case AMOTION_EVENT_ACTION_DOWN:
         case AMOTION_EVENT_ACTION_POINTER_DOWN: {
             // Handle touch down
-            float x = GameActivityMotionEvent_getX(motionEvent, pointerIndex);
-            float y = GameActivityMotionEvent_getY(motionEvent, pointerIndex);
-            float pressure = GameActivityMotionEvent_getPressure(motionEvent, pointerIndex);
+            float x = AMotionEvent_getX(motionEvent, pointerIndex);
+            float y = AMotionEvent_getY(motionEvent, pointerIndex);
+            float pressure = AMotionEvent_getPressure(motionEvent, pointerIndex);
             
             // Convert to game coordinates and send to player
             if (auto player = g_gameInstance->getPlayer()) {
@@ -128,10 +128,10 @@ void handle_input_event(const GameActivityMotionEvent* motionEvent) {
         
         case AMOTION_EVENT_ACTION_MOVE: {
             // Handle touch move
-            for (int i = 0; i < motionEvent->pointerCount; ++i) {
-                float x = GameActivityMotionEvent_getX(motionEvent, i);
-                float y = GameActivityMotionEvent_getY(motionEvent, i);
-                float pressure = GameActivityMotionEvent_getPressure(motionEvent, i);
+            for (int i = 0; i < AMotionEvent_getPointerCount(motionEvent); ++i) {
+                float x = AMotionEvent_getX(motionEvent, i);
+                float y = AMotionEvent_getY(motionEvent, i);
+                float pressure = AMotionEvent_getPressure(motionEvent, i);
                 
                 // Convert to movement input
                 if (auto player = g_gameInstance->getPlayer()) {
@@ -147,8 +147,8 @@ void handle_input_event(const GameActivityMotionEvent* motionEvent) {
         case AMOTION_EVENT_ACTION_UP:
         case AMOTION_EVENT_ACTION_POINTER_UP: {
             // Handle touch up
-            float x = GameActivityMotionEvent_getX(motionEvent, pointerIndex);
-            float y = GameActivityMotionEvent_getY(motionEvent, pointerIndex);
+            float x = AMotionEvent_getX(motionEvent, pointerIndex);
+            float y = AMotionEvent_getY(motionEvent, pointerIndex);
             
             if (auto player = g_gameInstance->getPlayer()) {
                 // Stop movement or handle tap

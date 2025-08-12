@@ -3,68 +3,7 @@
 
 #include "include/Common.h"
 
-// SIMD-optimized vector structure
-struct alignas(16) FVector4 {
-    float x, y, z, w;
-    
-    FVector4() : x(0), y(0), z(0), w(0) {}
-    FVector4(float x, float y, float z, float w = 0) : x(x), y(y), z(z), w(w) {}
-    
-    // SIMD operations using ARM NEON
-    FORCEINLINE FVector4 operator+(const FVector4& other) const {
-        float32x4_t a = vld1q_f32(&x);
-        float32x4_t b = vld1q_f32(&other.x);
-        float32x4_t result = vaddq_f32(a, b);
-        FVector4 ret;
-        vst1q_f32(&ret.x, result);
-        return ret;
-    }
-    
-    FORCEINLINE FVector4 operator-(const FVector4& other) const {
-        float32x4_t a = vld1q_f32(&x);
-        float32x4_t b = vld1q_f32(&other.x);
-        float32x4_t result = vsubq_f32(a, b);
-        FVector4 ret;
-        vst1q_f32(&ret.x, result);
-        return ret;
-    }
-    
-    FORCEINLINE FVector4 operator*(float scalar) const {
-        float32x4_t a = vld1q_f32(&x);
-        float32x4_t s = vdupq_n_f32(scalar);
-        float32x4_t result = vmulq_f32(a, s);
-        FVector4 ret;
-        vst1q_f32(&ret.x, result);
-        return ret;
-    }
-    
-    FORCEINLINE float length() const {
-        float32x4_t a = vld1q_f32(&x);
-        float32x4_t squared = vmulq_f32(a, a);
-        float sum = vaddvq_f32(squared);
-        return sqrtf(sum);
-    }
-    
-    FORCEINLINE FVector4 normalized() const {
-        float len = length();
-        if (len > 0.0001f) {
-            return *this * (1.0f / len);
-        }
-        return FVector4();
-    }
-};
 
-// Input command structure
-struct alignas(16) FInputCommand {
-    FVector4 movement;
-    float timestamp;
-    uint32_t frameCount;
-    uint8_t inputType;  // 0=movement, 1=tap, 2=long_press
-    uint8_t pressure;   // Touch pressure (0-255)
-    uint16_t reserved;
-    
-    FInputCommand() : movement(), timestamp(0), frameCount(0), inputType(0), pressure(0), reserved(0) {}
-};
 
 // Lock-free input buffer
 class InputBuffer {
@@ -147,6 +86,12 @@ public:
     FORCEINLINE const FCollisionShape& getCollisionShape() const { return collisionShape; }
     
     // Performance monitoring
+    FORCEINLINE void updateAnimationState(float deltaTime);
+    FORCEINLINE void updateStealthMechanics(float deltaTime);
+    FORCEINLINE void updateStamina(float deltaTime);
+    FORCEINLINE void handleTapInput(const FInputCommand& command);
+    FORCEINLINE void handleLongPressInput(const FInputCommand& command);
+    FORCEINLINE FVector4 calculateSlideVector(const FVector4& newPosition) const;
     FORCEINLINE float getInputLatency() const { return inputLatency; }
     FORCEINLINE uint32_t getProcessedInputs() const { return processedInputs; }
     
@@ -244,45 +189,6 @@ private:
     alignas(16) static const float SIMD_CONSTANTS[4];
 };
 
-// SIMD optimization helpers
-namespace SIMD {
-    FORCEINLINE float32x4_t loadVector(const FVector4& vec) {
-        return vld1q_f32(&vec.x);
-    }
-    
-    FORCEINLINE void storeVector(FVector4& vec, float32x4_t data) {
-        vst1q_f32(&vec.x, data);
-    }
-    
-    FORCEINLINE float32x4_t addVectors(float32x4_t a, float32x4_t b) {
-        return vaddq_f32(a, b);
-    }
-    
-    FORCEINLINE float32x4_t subtractVectors(float32x4_t a, float32x4_t b) {
-        return vsubq_f32(a, b);
-    }
-    
-    FORCEINLINE float32x4_t multiplyVector(float32x4_t vec, float scalar) {
-        return vmulq_f32(vec, vdupq_n_f32(scalar));
-    }
-    
-    FORCEINLINE float dotProduct(float32x4_t a, float32x4_t b) {
-        float32x4_t product = vmulq_f32(a, b);
-        return vaddvq_f32(product);
-    }
-    
-    FORCEINLINE float vectorLength(float32x4_t vec) {
-        float32x4_t squared = vmulq_f32(vec, vec);
-        return sqrtf(vaddvq_f32(squared));
-    }
-    
-    FORCEINLINE float32x4_t normalizeVector(float32x4_t vec) {
-        float length = vectorLength(vec);
-        if (length > 0.0001f) {
-            return multiplyVector(vec, 1.0f / length);
-        }
-        return vdupq_n_f32(0.0f);
-    }
-}
+
 
 #endif // SIGNALLOST_PLAYERCHARACTER_H
