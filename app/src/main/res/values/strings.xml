@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Signal Lost</string>
+    <string name="game_title">Signal Lost</string>
+    <string name="game_subtitle">High-Performance Cyberpunk Survival</string>
+    <string name="game_description">Navigate the neon-lit streets of Neo-Dhaka in this high-performance survival puzzle game. Use your hacking skills and stealth abilities to survive in a world where signals are your lifeline.</string>
+    
+    <!-- Game states -->
+    <string name="game_state_loading">Loading Signal Lost...</string>
+    <string name="game_state_paused">Game Paused</string>
+    <string name="game_state_game_over">Signal Lost</string>
+    <string name="game_state_victory">Signal Restored</string>
+    
+    <!-- UI elements -->
+    <string name="ui_radar">Radar</string>
+    <string name="ui_hacking">Hacking</string>
+    <string name="ui_stealth">Stealth</string>
+    <string name="ui_inventory">Inventory</string>
+    <string name="ui_map">Map</string>
+    <string name="ui_settings">Settings</string>
+    
+    <!-- Performance indicators -->
+    <string name="perf_fps">FPS: %1$d</string>
+    <string name="perf_memory">Memory: %1$.1f MB</string>
+    <string name="perf_cpu">CPU: %1$.1f%%</string>
+    <string name="perf_battery">Battery: %1$.0f%%</string>
+    
+    <!-- Game mechanics -->
+    <string name="mech_signal_detected">Signal Detected</string>
+    <string name="mech_signal_lost">Signal Lost</string>
+    <string name="mech_hacking_progress">Hacking: %1$.0f%%</string>
+    <string name="mech_stealth_level">Stealth: %1$.0f%%</string>
+    <string name="mech_noise_level">Noise: %1$.1f</string>
+    
+    <!-- Tutorial -->
+    <string name="tutorial_welcome">Welcome to Signal Lost</string>
+    <string name="tutorial_movement">Use touch to move</string>
+    <string name="tutorial_radar">Radar shows nearby signals</string>
+    <string name="tutorial_hacking">Tap to hack devices</string>
+    <string name="tutorial_stealth">Stay quiet to avoid detection</string>
+    
+    <!-- Settings -->
+    <string name="settings_graphics">Graphics</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_controls">Controls</string>
+    <string name="settings_performance">Performance</string>
+    <string name="settings_quality_low">Low Quality</string>
+    <string name="settings_quality_medium">Medium Quality</string>
+    <string name="settings_quality_high">High Quality</string>
+    <string name="settings_quality_ultra">Ultra Quality</string>
+    
+    <!-- Error messages -->
+    <string name="error_loading_failed">Failed to load game data</string>
+    <string name="error_performance_degraded">Performance degraded - adjusting quality</string>
+    <string name="error_memory_low">Low memory - optimizing</string>
+    <string name="error_battery_low">Low battery - power saving mode enabled</string>
+    
+    <!-- Achievements -->
+    <string name="achievement_first_hack">First Hack</string>
+    <string name="achievement_stealth_master">Stealth Master</string>
+    <string name="achievement_signal_finder">Signal Finder</string>
+    <string name="achievement_survivor">Survivor</string>
+    
+    <!-- Credits -->
+    <string name="credits_developed_by">Developed with High-Performance C++</string>
+    <string name="credits_optimized_for">Optimized for Android</string>
+    <string name="credits_cyberpunk_world">Cyberpunk Neo-Dhaka</string>
+</resources>
